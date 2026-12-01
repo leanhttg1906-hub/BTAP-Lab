@@ -1,0 +1,27 @@
+{
+  "1_install": {
+    "state": "done",
+    "time": "2026-11-21 01:11:51",
+    "seconds": 417
+  },
+  "2_notebook_01": {
+    "state": "done",
+    "time": "2026-11-21 01:12:50",
+    "seconds": 59
+  },
+  "3_notebook_02": {
+    "state": "done",
+    "time": "2026-11-21 01:14:47",
+    "seconds": 117
+  },
+  "4_main_exercise1_evaluate": {
+    "state": "done",
+    "time": "2026-11-21 01:37:25",
+    "seconds": 1358
+  },
+  "5_notebook_03": {
+    "state": "done",
+    "time": "2026-11-21 01:38:35",
+    "seconds": 70
+  }
+}

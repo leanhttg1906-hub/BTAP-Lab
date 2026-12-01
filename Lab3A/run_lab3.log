@@ -1,0 +1,239 @@
+[01:04:54] ======================================================================
+[01:04:54] LAB 3A - CHẠY TOÀN BỘ
+[01:04:54] Python: C:\Users\Acer\AppData\Local\Programs\Python\Python311\python.exe (3.11.9)
+[01:04:54] ======================================================================
+[01:04:54] ----- 1_install -----
+[01:06:15] Cài các thư viện còn thiếu / quá cũ: transformers>=4.40, datasets>=2.14, evaluate>=0.4
+[01:06:15] $ C:\Users\Acer\AppData\Local\Programs\Python\Python311\python.exe -m pip install -U transformers>=4.40 datasets>=2.14 evaluate>=0.4
+[01:06:26]    Collecting transformers>=4.40
+[01:06:26]      Downloading transformers-5.23.0-py3-none-any.whl.metadata (31 kB)
+[01:06:26]    Collecting datasets>=2.14
+[01:06:26]      Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)
+[01:06:26]    Collecting evaluate>=0.4
+[01:06:26]      Downloading evaluate-0.4.6-py3-none-any.whl.metadata (9.5 kB)
+[01:06:26]    Collecting huggingface-hub<3.0,>=1.31.0 (from transformers>=4.40)
+[01:06:26]      Downloading huggingface_hub-2.4.0-py3-none-any.whl.metadata (16 kB)
+[01:06:30]    Requirement already satisfied: numpy>=1.17 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from transformers>=4.40) (2.4.6)
+[01:06:30]    Requirement already satisfied: packaging>=20.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from transformers>=4.40) (26.3)
+[01:06:30]    Requirement already satisfied: pyyaml>=5.1 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from transformers>=4.40) (6.0.3)
+[01:06:30]    Collecting regex>=2025.10.22 (from transformers>=4.40)
+[01:06:30]      Downloading regex-2026.11.19-cp311-cp311-win_amd64.whl.metadata (41 kB)
+[01:06:32]    Collecting tokenizers<0.24.0,>=0.23.1 (from transformers>=4.40)
+[01:06:32]      Downloading tokenizers-0.23.3-cp310-abi3-win_amd64.whl.metadata (10 kB)
+[01:06:32]    Collecting typer (from transformers>=4.40)
+[01:06:32]      Downloading typer-0.29.2-py3-none-any.whl.metadata (16 kB)
+[01:06:32]    Collecting safetensors>=0.8.0 (from transformers>=4.40)
+[01:06:32]      Downloading safetensors-0.8.0-cp310-abi3-win_amd64.whl.metadata (4.2 kB)
+[01:06:32]    Requirement already satisfied: tqdm>=4.60 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from transformers>=4.40) (4.70.1)
+[01:06:32]    Collecting click<9.0.0,>=8.4.2 (from huggingface-hub<3.0,>=1.31.0->transformers>=4.40)
+[01:06:32]      Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[01:06:32]    Requirement already satisfied: filelock>=3.10.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from huggingface-hub<3.0,>=1.31.0->transformers>=4.40) (4.2.4)
+[01:06:33]    Requirement already satisfied: fsspec>=2023.5.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from huggingface-hub<3.0,>=1.31.0->transformers>=4.40) (2026.9.0)
+[01:06:33]    Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface-hub<3.0,>=1.31.0->transformers>=4.40)
+[01:06:33]      Downloading hf_xet-1.8.0-cp38-abi3-win_amd64.whl.metadata (4.9 kB)
+[01:06:33]    Collecting httpx2<3,>=2.0.0 (from huggingface-hub<3.0,>=1.31.0->transformers>=4.40)
+[01:06:33]      Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+[01:06:33]    Requirement already satisfied: typing-extensions>=4.1.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from huggingface-hub<3.0,>=1.31.0->transformers>=4.40) (4.16.0)
+[01:06:33]    Requirement already satisfied: anyio>=4.10 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers>=4.40) (4.16.0)
+[01:06:33]    Collecting httpcore2==2.16.2 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers>=4.40)
+[01:06:33]      Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+[01:06:35]    Requirement already satisfied: idna>=3.18 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers>=4.40) (3.20)
+[01:06:35]    Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers>=4.40)
+[01:06:35]      Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+[01:06:35]    Requirement already satisfied: h11>=0.16 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers>=4.40) (0.16.0)
+[01:06:35]    Collecting pyarrow>=24.0.0 (from datasets>=2.14)
+[01:06:37]      Downloading pyarrow-26.0.1-cp311-cp311-win_amd64.whl.metadata (3.0 kB)
+[01:06:37]    Collecting dill<0.4.2,>=0.3.0 (from datasets>=2.14)
+[01:06:37]      Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+[01:06:37]    Requirement already satisfied: pandas in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from datasets>=2.14) (3.1.1)
+[01:06:37]    Collecting xxhash (from datasets>=2.14)
+[01:06:37]      Downloading xxhash-4.1.0-cp311-cp311-win_amd64.whl.metadata (19 kB)
+[01:06:37]    Collecting multiprocess<0.70.20 (from datasets>=2.14)
+[01:06:40]      Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+[01:06:40]    Requirement already satisfied: requests>=2.19.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from evaluate>=0.4) (2.34.2)
+[01:06:40]    Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:40]      Downloading aiohttp-3.14.5-cp311-cp311-win_amd64.whl.metadata (8.5 kB)
+[01:06:40]    Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:40]      Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+[01:06:42]    Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:42]      Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+[01:06:42]    Requirement already satisfied: attrs>=17.3.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4) (26.1.0)
+[01:06:42]    Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:46]      Downloading frozenlist-1.8.0-cp311-cp311-win_amd64.whl.metadata (21 kB)
+[01:06:46]    Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:46]      Downloading multidict-7.2.1-cp311-cp311-win_amd64.whl.metadata (6.3 kB)
+[01:06:46]    Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:46]      Downloading propcache-0.5.4-cp311-cp311-win_amd64.whl.metadata (25 kB)
+[01:06:46]    Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]>=2021.05.0->evaluate>=0.4)
+[01:06:47]      Downloading yarl-1.25.1-cp311-cp311-win_amd64.whl.metadata (115 kB)
+[01:06:47]    Requirement already satisfied: charset_normalizer<4,>=2 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from requests>=2.19.0->evaluate>=0.4) (3.5.2)
+[01:06:47]    Requirement already satisfied: urllib3<3,>=1.26 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from requests>=2.19.0->evaluate>=0.4) (2.8.0)
+[01:06:47]    Requirement already satisfied: certifi>=2023.5.7 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from requests>=2.19.0->evaluate>=0.4) (2026.10.23)
+[01:06:47]    Requirement already satisfied: colorama in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from tqdm>=4.60->transformers>=4.40) (0.4.6)
+[01:06:47]    Requirement already satisfied: python-dateutil>=2.9.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from pandas->datasets>=2.14) (4.0.0)
+[01:06:49]    Requirement already satisfied: tzdata in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from pandas->datasets>=2.14) (2026.6)
+[01:06:49]    Collecting pydantic>=2.5.3 (from typer->transformers>=4.40)
+[01:06:49]      Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+[01:06:49]    Collecting shellingham>=1.3.0 (from typer->transformers>=4.40)
+[01:06:49]      Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+[01:06:49]    Collecting rich>=13.8.0 (from typer->transformers>=4.40)
+[01:06:49]      Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+[01:06:49]    Collecting annotated-doc>=0.0.2 (from typer->transformers>=4.40)
+[01:06:55]      Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+[01:06:55]    Collecting annotated-types>=0.6.0 (from pydantic>=2.5.3->typer->transformers>=4.40)
+[01:06:55]      Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+[01:06:55]    Collecting pydantic-core==2.50.5 (from pydantic>=2.5.3->typer->transformers>=4.40)
+[01:06:55]      Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
+[01:06:55]    Collecting typing-inspection>=0.4.4 (from pydantic>=2.5.3->typer->transformers>=4.40)
+[01:06:55]      Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+[01:06:55]    Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers>=4.40)
+[01:06:55]      Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+[01:06:55]    Requirement already satisfied: pygments<3.0.0,>=2.13.0 in C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages (from rich>=13.8.0->typer->transformers>=4.40) (2.21.0)
+[01:06:55]    Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers>=4.40)
+[01:06:55]      Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+[01:06:59]    Downloading transformers-5.23.0-py3-none-any.whl (13.3 MB)
+[01:06:59]       ---------------------------------------- 13.3/13.3 MB 4.6 MB/s  0:00:02
+[01:06:59]    Downloading huggingface_hub-2.4.0-py3-none-any.whl (857 kB)
+[01:06:59]       ---------------------------------------- 857.0/857.0 kB 4.2 MB/s  0:00:00
+[01:06:59]    Downloading click-8.5.1-py3-none-any.whl (126 kB)
+[01:06:59]    Downloading hf_xet-1.8.0-cp38-abi3-win_amd64.whl (3.9 MB)
+[01:06:59]       ---------------------------------------- 3.9/3.9 MB 5.2 MB/s  0:00:00
+[01:06:59]    Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+[01:07:01]    Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+[01:07:01]    Downloading tokenizers-0.23.3-cp310-abi3-win_amd64.whl (2.9 MB)
+[01:07:01]       ---------------------------------------- 2.9/2.9 MB 5.6 MB/s  0:00:00
+[01:07:01]    Downloading datasets-5.2.0-py3-none-any.whl (608 kB)
+[01:07:01]       ---------------------------------------- 608.3/608.3 kB 3.7 MB/s  0:00:00
+[01:07:01]    Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+[01:07:01]    Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
+[01:07:01]    Downloading evaluate-0.4.6-py3-none-any.whl (84 kB)
+[01:07:01]    Downloading aiohttp-3.14.5-cp311-cp311-win_amd64.whl (512 kB)
+[01:07:08]    Downloading multidict-7.2.1-cp311-cp311-win_amd64.whl (94 kB)
+[01:07:08]    Downloading yarl-1.25.1-cp311-cp311-win_amd64.whl (102 kB)
+[01:07:08]    Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+[01:07:08]    Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+[01:07:08]    Downloading frozenlist-1.8.0-cp311-cp311-win_amd64.whl (44 kB)
+[01:07:08]    Downloading propcache-0.5.4-cp311-cp311-win_amd64.whl (46 kB)
+[01:07:08]    Downloading pyarrow-26.0.1-cp311-cp311-win_amd64.whl (29.0 MB)
+[01:07:08]       ---------------------------------------- 29.0/29.0 MB 4.5 MB/s  0:00:06
+[01:07:09]    Downloading regex-2026.11.19-cp311-cp311-win_amd64.whl (281 kB)
+[01:07:09]    Downloading safetensors-0.8.0-cp310-abi3-win_amd64.whl (355 kB)
+[01:07:09]    Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+[01:07:09]    Downloading typer-0.29.2-py3-none-any.whl (121 kB)
+[01:07:09]    Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+[01:07:09]    Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+[01:07:09]    Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (2.3 MB)
+[01:07:09]       ---------------------------------------- 2.3/2.3 MB 3.7 MB/s  0:00:00
+[01:07:22]    Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+[01:07:22]    Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+[01:07:22]    Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+[01:07:22]    Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+[01:07:22]    Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+[01:07:22]    Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+[01:07:22]    Downloading xxhash-4.1.0-cp311-cp311-win_amd64.whl (48 kB)
+[01:11:50]    Installing collected packages: xxhash, typing-inspection, truststore, shellingham, safetensors, regex, pydantic-core, pyarrow, propcache, multidict, mdurl, hf-xet, frozenlist, dill, click, annotated-types, annotated-doc, aiohappyeyeballs, yarl, pydantic, multiprocess, markdown-it-py, httpcore2, aiosignal, rich, httpx2, aiohttp, typer, huggingface-hub, tokenizers, datasets, transformers, evaluate
+[01:11:51]    Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 click-8.5.1 datasets-5.2.0 dill-0.4.1 evaluate-0.4.6 frozenlist-1.8.0 hf-xet-1.8.0 httpcore2-2.16.2 httpx2-2.16.2 huggingface-hub-2.4.0 markdown-it-py-4.3.0 mdurl-0.1.2 multidict-7.2.1 multiprocess-0.70.19 propcache-0.5.4 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 regex-2026.11.19 rich-15.0.0 safetensors-0.8.0 shellingham-1.5.4 tokenizers-0.23.3 transformers-5.23.0 truststore-0.10.5 typer-0.29.2 typing-inspection-0.4.5 xxhash-4.1.0 yarl-1.25.1
+[01:11:51] -> mã thoát 0
+[01:11:51] ----- 2_notebook_01 -----
+[01:11:51] Chạy notebook 01_eda_walkthrough.ipynb ...
+[01:12:50] Xong 01_eda_walkthrough.ipynb sau 59s (đã lưu kết quả vào notebook)
+[01:12:50] ----- 3_notebook_02 -----
+[01:12:50] Chạy notebook 02_preprocessing_check.ipynb ...
+[01:14:47] Xong 02_preprocessing_check.ipynb sau 117s (đã lưu kết quả vào notebook)
+[01:14:48] ----- 4_main_exercise1_evaluate -----
+[01:14:48] $ C:\Users\Acer\AppData\Local\Programs\Python\Python311\python.exe main.py
+[01:15:27]    01:14:49 | INFO    | ======================================================================
+[01:15:27]    01:14:49 | INFO    | LAB 3A - EXERCISE 1: SENTIMENT ANALYSIS WITH HUGGING FACE
+[01:15:27]    01:14:49 | INFO    | ======================================================================
+[01:15:27]    01:14:49 | INFO    | Chế độ: all
+[01:15:27]    01:15:27 | INFO    | ======================================================================
+[01:15:27]    01:15:27 | INFO    | EXERCISE 1 - SENTIMENT ANALYSIS WITH HUGGING FACE
+[01:15:51]    01:15:27 | INFO    | ======================================================================
+[01:15:51]    01:15:27 | INFO    | Bước 1. Thư viện transformers 5.23.0 đã được cài (torch 2.7.1+cu118)
+[01:15:51]    01:15:27 | INFO    | Bước 2. Tải model pretrained từ Hugging Face Hub: distilbert/distilbert-base-uncased-finetuned-sst-2-english
+[01:15:51]    Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[01:15:51]    C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Acer\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+[01:16:41]    To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+[01:16:41]      warnings.warn(message)
+[01:16:41]    C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Acer\.cache\huggingface\hub\models--distilbert--distilbert-base-uncased-finetuned-sst-2-english. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+[01:16:46]    To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+[01:16:46]      warnings.warn(message)
+[01:16:46]    Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]
+[01:16:46]    Loading weights: 100%|██████████| 104/104 [00:00<00:00, 485.17it/s]
+[01:16:46]    01:16:46 | INFO    |         Xong sau 1m 18s | kiến trúc DistilBertForSequenceClassification | nhãn {0: 'NEGATIVE', 1: 'POSITIVE'}
+[01:16:47]    01:16:46 | INFO    | Bước 3. Tokenize câu mẫu: "I love this new phone, but the battery life is a bit disappointing."
+[01:16:47]    01:16:46 | INFO    |         17 token: ['[CLS]', 'i', 'love', 'this', 'new', 'phone', ',', 'but', 'the', 'battery', 'life', 'is', 'a', 'bit', 'disappointing', '.', '[SEP]']
+[01:16:47]    01:16:46 | INFO    |         input_ids: [101, 1045, 2293, 2023, 2047, 3042, 1010, 2021, 1996, 6046, 2166, 2003, 1037, 2978, 15640, 1012, 102]
+[01:16:47]    01:16:46 | INFO    |         giải mã lại: [CLS] i love this new phone, but the battery life is a bit disappointing. [SEP]
+[01:17:08]    01:16:47 | INFO    | Bước 4. Kết quả phân tích cảm xúc: NEGATIVE (score = 0.9994)
+[01:17:08]    01:16:47 | INFO    |         Xác suất từng nhãn: NEGATIVE=0.9994, POSITIVE=0.0006
+[01:17:08]    01:16:49 | INFO    | ======================================================================
+[01:17:08]    01:16:49 | INFO    | ĐÁNH GIÁ CÁC MODEL PRETRAINED TRÊN DATASET
+[01:17:08]    01:16:49 | INFO    | ======================================================================
+[01:17:08]    Downloading builder script: 0.00B [00:00, ?B/s]
+[01:17:08]    Downloading builder script: 4.20kB [00:00, 1.61MB/s]
+[01:17:30]    Downloading builder script: 0.00B [00:00, ?B/s]
+[01:17:30]    Downloading builder script: 7.56kB [00:00, 4.93MB/s]
+[01:17:30]    Downloading builder script: 0.00B [00:00, ?B/s]
+[01:17:30]    Downloading builder script: 7.38kB [00:00, 3.57MB/s]
+[01:17:30]    Downloading builder script: 0.00B [00:00, ?B/s]
+[01:17:30]    Downloading builder script: 6.79kB [00:00, ?B/s]
+[01:17:30]    01:17:23 | INFO    | Thiết bị: GPU NVIDIA GeForce RTX 4050 Laptop GPU (6.0 GB) | metric tính bằng: evaluate
+[01:17:30]    01:17:25 | INFO    | Load 149,900 dòng từ sentiment_research_dataset.csv bằng datasets.load_dataset('csv')
+[01:17:33]    01:17:30 | INFO    | Sau tiền xử lý còn 110,811 câu (bỏ 38,374 dòng trùng, 715 dòng mâu thuẫn nhãn) | {'positive': 36735, 'negative': 74076}
+[01:17:33]    01:17:31 | INFO    | ======================================================================
+[01:17:33]    01:17:31 | INFO    | MODEL: DistilBERT-SST2  (distilbert/distilbert-base-uncased-finetuned-sst-2-english)
+[01:17:33]    01:17:31 | INFO    | ======================================================================
+[01:17:33]    Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]
+[01:20:17]    Loading weights: 100%|██████████| 104/104 [00:00<00:00, 171.80it/s]
+[01:20:17]    01:17:34 | INFO    | Tải xong sau 0m 03s | 66,955,010 tham số | nhãn của model: {0: 'NEGATIVE', 1: 'POSITIVE'} | thiết bị: cuda
+[01:20:17]    01:20:04 | INFO    | Dự đoán 110,811 câu sau 2m 29s (740 câu/giây)
+[01:20:17]    01:20:07 | INFO    | Kết quả: loss=1.1806 | accuracy=0.7454 | precision_macro=0.7120 | recall_macro=0.7054 | f1_macro=0.7084 | f1_weighted=0.7434 | f1_positive=0.6044 | f1_negative=0.8123 | roc_auc=0.7897
+[01:20:17]    01:20:17 | INFO    | ======================================================================
+[01:22:07]    01:20:17 | INFO    | MODEL: Twitter-RoBERTa  (cardiffnlp/twitter-roberta-base-sentiment-latest)
+[01:22:07]    01:20:17 | INFO    | ======================================================================
+[01:22:07]    C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Acer\.cache\huggingface\hub\models--cardiffnlp--twitter-roberta-base-sentiment-latest. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+[01:22:08]    To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+[01:22:08]      warnings.warn(message)
+[01:22:08]    Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+[01:22:08]    Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6600.03it/s]
+[01:22:08]    [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+[01:22:08]    Key                         | Status     |  |
+[01:22:08]    ----------------------------+------------+--+-
+[01:22:08]    roberta.pooler.dense.weight | UNEXPECTED |  |
+[01:25:39]    roberta.pooler.dense.bias   | UNEXPECTED |  |
+[01:25:39]    Notes:
+[01:25:39]    - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:25:39]    01:22:09 | INFO    | Tải xong sau 1m 52s | 124,647,939 tham số | nhãn của model: {0: 'negative', 1: 'neutral', 2: 'positive'} | thiết bị: cuda
+[01:25:39]    01:25:33 | INFO    | Dự đoán 110,811 câu sau 3m 24s (543 câu/giây)
+[01:29:52]    01:25:39 | INFO    | Kết quả: loss=0.7457 | accuracy=0.7516 | precision_macro=0.7429 | recall_macro=0.7732 | f1_macro=0.7416 | f1_weighted=0.7587 | f1_positive=0.6908 | f1_negative=0.7924 | roc_auc=0.8535
+[01:29:52]    01:25:39 | INFO    | Model 3 nhãn: 26.1% câu có nhãn gốc là 'neutral' (được quy về positive/negative theo xác suất lớn hơn)
+[01:29:52]    01:25:46 | INFO    | ======================================================================
+[01:29:52]    01:25:46 | INFO    | MODEL: SiEBERT  (siebert/sentiment-roberta-large-english)
+[01:29:52]    01:25:46 | INFO    | ======================================================================
+[01:29:57]    C:\Users\Acer\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Acer\.cache\huggingface\hub\models--siebert--sentiment-roberta-large-english. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+[01:29:57]    To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+[01:29:57]      warnings.warn(message)
+[01:29:57]    Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+[01:29:57]    Loading weights: 100%|██████████| 393/393 [00:00<00:00, 6122.05it/s]
+[01:37:21]    01:29:57 | INFO    | Tải xong sau 4m 11s | 355,361,794 tham số | nhãn của model: {0: 'NEGATIVE', 1: 'POSITIVE'} | thiết bị: cuda
+[01:37:21]    01:37:07 | INFO    | Dự đoán 110,811 câu sau 7m 09s (258 câu/giây)
+[01:37:21]    01:37:13 | INFO    | Kết quả: loss=1.4847 | accuracy=0.7359 | precision_macro=0.7241 | recall_macro=0.7512 | f1_macro=0.7240 | f1_weighted=0.7433 | f1_positive=0.6667 | f1_negative=0.7813 | roc_auc=0.8210
+[01:37:21]    01:37:21 | INFO    | ======================================================================
+[01:37:21]    01:37:21 | INFO    | BẢNG LOSS VÀ ACCURACY
+[01:37:21]    01:37:21 | INFO    | ======================================================================
+[01:37:21]    01:37:21 | INFO    |
+[01:37:21]              Model   Loss  Accuracy  Precision (macro)  Recall (macro)  F1-macro  F1 positive  F1 negative  ROC-AUC
+[01:37:21]    DistilBERT-SST2 1.1806    0.7454             0.7120          0.7054    0.7084       0.6044       0.8123   0.7897
+[01:37:21]    Twitter-RoBERTa 0.7457    0.7516             0.7429          0.7732    0.7416       0.6908       0.7924   0.8535
+[01:37:25]            SiEBERT 1.4847    0.7359             0.7241          0.7512    0.7240       0.6667       0.7813   0.8210
+[01:37:25]    01:37:21 | INFO    | Xem kết quả: D:\lab3\sentiment_analysis_project\outputs\results_summary.md
+[01:37:25]    01:37:21 | INFO    | Hoàn tất sau 22m 32s
+[01:37:25] -> mã thoát 0
+[01:37:25] ----- 5_notebook_03 -----
+[01:37:25] Chạy notebook 03_inference_demo.ipynb ...
+[01:38:35] Xong 03_inference_demo.ipynb sau 70s (đã lưu kết quả vào notebook)
+[01:38:35] ======================================================================
+[01:38:35] HOÀN TẤT TẤT CẢ CÁC BƯỚC
+[01:38:35] Kết quả: sentiment_analysis_project/outputs/results_summary.md
+[01:38:35] ======================================================================
